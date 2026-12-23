@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shp PP: lab testing and quality</title>
+<meta name="claude:search" content="Shp PP is an information page that explains how lab testing works for research compounds. It shows how to read a certificate of analysis, what purity by HPLC and identity by mass spectrometry mean. It has an annotated chromatogram illustration and a short FAQ.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#f2f5f7;--surface:#ffffff;--ink:#0f2238;--muted:#4b5d70;--line:#cfd9e2;--accent:#0b6f7a;--mark:#c98a00;--warn:#a23b2a;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1826;--surface:#132336;--ink:#e8eef4;--muted:#9fb1c3;--line:#26394e;--accent:#4cc3cf;--mark:#f0b429;--warn:#ef8a76}}
+:root[data-theme="dark"]{--bg:#0c1826;--surface:#132336;--ink:#e8eef4;--muted:#9fb1c3;--line:#26394e;--accent:#4cc3cf;--mark:#f0b429;--warn:#ef8a76}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;gap:16px;flex-wrap:wrap}
+.logo{font:700 22px/1 Georgia,"Iowan Old Style",serif;letter-spacing:.01em}
+.logo span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--ink);text-decoration:underline}
+h1,h2{font-family:Georgia,"Iowan Old Style",Palatino,serif;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,6vw,58px);max-width:15ch;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:14px}
+.hero{padding:56px 0 40px}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:56ch;margin:18px 0 0}
+.chart{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 14px 6px}
+.chart svg{display:block;width:100%;height:auto}
+.chart figcaption{font-size:14px;color:var(--muted);padding:8px 4px 10px}
+section{padding:46px 0;border-top:1px solid var(--line)}
+section p{max-width:64ch;color:var(--muted);margin:0 0 14px}
+dl.fields{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:0;margin:22px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+dl.fields dt,dl.fields dd{margin:0;padding:14px 16px;border-top:1px solid var(--line)}
+dl.fields dt:first-of-type,dl.fields dd:first-of-type{border-top:0}
+dl.fields dt{font-weight:650}
+dl.fields dd{color:var(--muted)}
+ol.steps{list-style:none;counter-reset:s;margin:22px 0 0;padding:0;max-width:70ch}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 22px 56px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700}
+ol.steps li::after{content:"";position:absolute;left:17px;top:42px;bottom:6px;width:2px;background:var(--line)}
+ol.steps li:last-child::after{display:none}
+ol.steps b{display:block}
+ol.steps span{color:var(--muted)}
+ul.flags{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:12px;max-width:70ch}
+ul.flags li{padding:12px 16px;border-left:4px solid var(--warn);background:var(--surface);border-radius:0 6px 6px 0}
+ul.flags li span{color:var(--muted)}
+details{border-top:1px solid var(--line);padding:16px 0;max-width:70ch}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:10px 0 0}
+summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;padding:13px 28px;border-radius:999px;text-decoration:none;margin-top:6px}
+.btn:hover{filter:brightness(1.1)}
+footer a{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px}
+footer p{max-width:70ch;margin:0 0 8px}
+@media (max-width:620px){nav a{margin:0 16px 0 0}dl.fields{grid-template-columns:1fr}dl.fields dt{padding-bottom:2px;border-top:1px solid var(--line)}dl.fields dd{border-top:0;padding-top:0}dl.fields dt:first-of-type{border-top:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo">Shp <span>PP</span></div>
+    <nav aria-label="Page sections"><a href="#report">The report</a><a href="#read">How to read it</a><a href="#faq">Questions</a></nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <h1>A lab report is only worth what you can check in it.</h1>
+    <p class="lead">This page explains how purity and identity testing work, what a certificate of analysis should contain, and how to spot a report that doesn’t add up.</p>
+    <figure class="chart">
+      <svg viewBox="0 0 900 300" role="img" aria-label="Illustration of an HPLC chromatogram with one tall main peak, two small impurity peaks and a flat baseline">
+        <g stroke="var(--line)" stroke-width="1">
+          <line x1="50" y1="40" x2="880" y2="40"/><line x1="50" y1="100" x2="880" y2="100"/><line x1="50" y1="160" x2="880" y2="160"/><line x1="50" y1="220" x2="880" y2="220"/>
+        </g>
+        <line x1="50" y1="250" x2="880" y2="250" stroke="var(--ink)" stroke-width="2"/>
+        <line x1="50" y1="30" x2="50" y2="250" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M50 249 L170 249 Q185 249 195 236 Q205 249 225 249 L400 249 Q430 249 445 200 Q460 40 480 38 Q500 40 515 200 Q530 249 560 249 L650 249 Q662 249 668 232 Q674 249 690 249 L880 249" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M400 249 Q430 249 445 200 Q460 40 480 38 Q500 40 515 200 Q530 249 560 249Z" fill="var(--accent)" opacity=".18"/>
+        <g font-family="system-ui,sans-serif" font-size="15" fill="var(--ink)">
+          <text x="500" y="62">Main peak: the compound</text>
+          <text x="500" y="82" fill="var(--muted)" font-size="14">Its area ÷ total area = purity %</text>
+          <text x="120" y="214" fill="var(--muted)" font-size="14">Small peak:</text>
+          <text x="120" y="231" fill="var(--muted)" font-size="14">an impurity</text>
+          <text x="610" y="214" fill="var(--muted)" font-size="14">Small peak:</text>
+          <text x="610" y="231" fill="var(--muted)" font-size="14">an impurity</text>
+          <text x="50" y="278" fill="var(--muted)" font-size="14">Time the sample takes to pass through the column →</text>
+        </g>
+        <circle cx="480" cy="38" r="5" fill="var(--mark)"/>
+      </svg>
+      <figcaption>Illustration only, not data from a real sample. A clean report shows one dominant peak and a quiet baseline.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="report"><div class="wrap">
+  <h2>What a certificate of analysis should contain</h2>
+  <p>A certificate of analysis (COA) is the lab’s record of what it tested and what it found. If one of these fields is missing, ask why.</p>
+  <dl class="fields">
+    <dt>Testing lab</dt><dd>The name and contact details of the lab that ran the tests, and whether it is independent of the seller.</dd>
+    <dt>Lot number</dt><dd>Must match the lot printed on the vial or packaging you received, character for character.</dd>
+    <dt>Sample and date</dt><dd>The compound name, the date it was tested, and ideally the date the sample was received.</dd>
+    <dt>Purity method</dt><dd>HPLC (high-performance liquid chromatography) separates the sample into its components. Purity is the share of the total signal that belongs to the main peak.</dd>
+    <dt>Identity method</dt><dd>Mass spectrometry measures molecular mass. The measured value should sit very close to the expected value for that compound.</dd>
+    <dt>Chromatogram and spectrum</dt><dd>The actual traces, not only a table of numbers. They let you see the peaks behind the percentage.</dd>
+  </dl>
+</div></section>
+
+<section id="read"><div class="wrap">
+  <h2>How to read one, in order</h2>
+  <ol class="steps">
+    <li><b>Match the lot number</b><span>Compare the lot on the report with the lot on your package. A report for a different lot says nothing about yours.</span></li>
+    <li><b>Check who tested it</b><span>Look for a named lab with real contact details. Search for the lab yourself rather than trusting a logo.</span></li>
+    <li><b>Look at the chromatogram</b><span>One dominant peak with a flat baseline is what you want. Several large peaks, or a noisy baseline, mean the percentage deserves a closer look.</span></li>
+    <li><b>Compare measured and expected mass</b><span>The identity result should list both numbers and they should agree within a small margin.</span></li>
+    <li><b>Confirm the dates make sense</b><span>The test date should fall before the sale date and be recent enough for the lot.</span></li>
+  </ol>
+</div></section>
+
+<section id="visit"><div class="wrap">
+  <h2>Ready to look at the range?</h2>
+  <p>Every lot we list comes with its lab report, so you can check it against the steps above.</p>
+  <a class="btn" href="https://shop.pept.au" target="_blank" rel="noopener">Visit our Shp</a>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>What does 99% purity actually mean?</summary><p>On an HPLC trace, it means the main peak accounts for 99% of the total detected signal. It does not say what the other 1% is, and it says nothing about identity. That is why a mass spectrometry result matters too.</p></details>
+  <details><summary>Is HPLC alone enough?</summary><p>No. HPLC tells you how many components there are and how large each is. It does not prove the main peak is the compound named on the label. Identity needs a second method, usually mass spectrometry.</p></details>
+  <details><summary>Why does an independent lab matter?</summary><p>A lab with no financial stake in the result has no reason to round a number up. A report produced by the seller’s own equipment is still useful, but it carries less weight on its own.</p></details>
+  <details><summary>Can I ask for the original report?</summary><p>Yes. A reputable seller can supply the lab’s original file or put you in touch with the lab to confirm that a report is genuine.</p></details>
+  <details><summary>Does this page tell me how to use any compound?</summary><p>No. It covers testing and documentation only. It gives no dosing, preparation or usage guidance.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><a href="https://shop.pept.au" target="_blank" rel="noopener">Visit our Shp</a></p>
+  <p>Shp PP provides general information about analytical testing. Nothing here is medical, legal or regulatory advice.</p>
+  <p>Any compound discussed is for laboratory research only and not for human or animal use.</p>
+</div></footer>
+</body>
+</html>
