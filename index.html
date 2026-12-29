@@ -7,11 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{
-  --bg:#f2f5f7;--surface:#ffffff;--ink:#0f2238;--muted:#4b5d70;--line:#cfd9e2;--accent:#0b6f7a;--mark:#c98a00;--warn:#a23b2a;
+  --bg:#ffffff;--surface:#f3f2f0;--ink:#2d2a28;--muted:#5f5b58;--line:#d9d6d2;--accent:#8a6552;--mark:#c9a99a;--warn:#8a6552;--brown:#d9bfb0;--ash:#e6e4e1;color-scheme:light;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1826;--surface:#132336;--ink:#e8eef4;--muted:#9fb1c3;--line:#26394e;--accent:#4cc3cf;--mark:#f0b429;--warn:#ef8a76}}
-:root[data-theme="dark"]{--bg:#0c1826;--surface:#132336;--ink:#e8eef4;--muted:#9fb1c3;--line:#26394e;--accent:#4cc3cf;--mark:#f0b429;--warn:#ef8a76}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -62,12 +60,15 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);f
 footer p{max-width:70ch;margin:0 0 8px}
 @media (max-width:620px){nav a{margin:0 16px 0 0}dl.fields{grid-template-columns:1fr}dl.fields dt{padding-bottom:2px;border-top:1px solid var(--line)}dl.fields dd{border-top:0;padding-top:0}dl.fields dt:first-of-type{border-top:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+header{background:var(--ash)}
+.logo{display:flex;align-items:center;gap:14px}
+.btn{background:var(--brown);color:var(--ink)}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="logo">Shp <span>PP</span></div>
+    <div class="logo">Shp <span>PP</span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAVCAYAAAC+NTVfAAABuUlEQVR4nO2VQXPSUBSFTwg8SghpSDDUDhAVWhe6cNOF/3/n1I06daxToEJaOyF5gZRkkkBudxkznRGhZFzo2b4755t73rv3Af/1FyQUDQjmDlmfz+HbtzBO3qDz9ixjlouGh3MO784Crde4+36ROysMHi5cCvgMfHKFCqtiFcdotNq5mkJid64vif+4QqUmQe2+ggABqzjCgaJCOtQz5pPggWeTOxkhiUIctjsoiSL4dIg0SaD2+tC7g9/67wwPfU7Wpw/gN1MQEcqMQWkZ0MwBaqqOWqO50XvnO1/FEZbcRUopQIRVHEE5NqFt6PZXlXYBhz6nuTUGpessugOpjqokb+WzVezBwqXAteFNhmCSjLrxHN50jHUSQ+/1ob94vZXfHxdza0TO6BIiY9DNEyjtzpMnZaOBb9+QZ40RLTw0zQF083Rv4/nIaOnZVCpXQGmK2fArAncGrdeHbBxDUrS97oWc2e3FR/r57QuqsgKxLEJqPoP+8jS3GPap7LUvvRk51jWSJMY9dyC3jtB9914oCpyD19WW0NANiBWGuqKgcdQpipkp11Xoc4qX9xAZg6y1C/9u/109AEf0queHQzUtAAAAAElFTkSuQmCC" alt="" width="37" height="25" style="align-self:flex-start;margin-left:-8px"></div>
     <nav aria-label="Page sections"><a href="#report">The report</a><a href="#read">How to read it</a><a href="#faq">Questions</a></nav>
   </div>
 </header>
